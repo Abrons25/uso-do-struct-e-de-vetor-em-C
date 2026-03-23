@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+ struct Aluno{
+    
+    char nome[50];
+    int idade; 
+    double nota1;
+    double nota2;
+    double media;
+    char status[50];
+    
+  };
+  
+struct Aluno aluno[100];
+  
+void main(){
+ 
+  int i;
+  int numeroalunos = 0;
+  int opcao; 
+  
+  printf("Você quer cadastrar um aluno? (1 - Sim / 0 - Nao): ");
+    scanf("%d", &opcao);
+
+    
+    if (opcao == 1) {
+        
+        printf("Quantos alunos voce quer cadastrar? ");
+        scanf("%d", &numeroalunos);
+        
+        
+        for(i = 0; i < numeroalunos; i++) {
+  
+          printf("Digite o nome do aluno: ");
+          scanf("%s", aluno[i].nome);
+          
+          printf("Digite a idade do aluno: ");
+          scanf("%d", &aluno[i].idade);
+          
+          printf("Digite a nota 1 do aluno: ");
+          scanf("%lf", &aluno[i].nota1);
+          
+          printf("Digite a nota 2 do aluno: ");
+          scanf("%lf", &aluno[i].nota2);
+          
+          aluno[i].media = (aluno[i].nota1 + aluno[i].nota2) /2;
+          
+        }
+    }else{
+        printf("Programa encerrado. Retorne caso queira cadastrar algum aluno\n");
+    }
+    
+    system("cls");
+    printf("=====Relatorio de alunos=====\n\n");
+    for(i = 0; i < numeroalunos; i++){
+        
+     printf("O nome do aluno é: %s\n", aluno[i].nome);
+           printf("A idade do aluno é: %d\n", aluno[i].idade);
+           printf("A nota 1 do aluno é:%.1lf\nA nota 2 do aluno é%.1lf\n", aluno[i].nota1, aluno[i].nota2);
+           printf("A media é: %.1lf\n", aluno[i].media);
+            
+          if (aluno[i].media >= 6){
+              printf("O aluno esta aprovado\n");
+          }else if (aluno[i].media >=4 && aluno[i].media < 6 ){
+              printf("O aluno esta em recuperação\n ");
+          }else{
+              printf("O aluno esta reprovado\n");
+          }
+          printf("\n");
+    }
+  
+}
